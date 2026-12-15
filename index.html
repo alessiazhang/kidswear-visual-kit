@@ -954,8 +954,8 @@ html{scroll-padding-top:72px}
 .sb{position:fixed;left:0;top:0;bottom:34px;width:254px;background:#fff;border-right:1px solid var(--line);
   padding:20px 15px 0;overflow:hidden;z-index:70;display:flex;flex-direction:column}
 .sb .lg{display:flex;align-items:center;gap:10px;padding:0 5px 15px;border-bottom:1px solid var(--line);margin-bottom:14px}
-.sb .lg .mk2{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#ff8a3d,#fb7701);color:#fff;
-  display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;flex:none;box-shadow:0 6px 14px -6px rgba(251,119,1,.8)}
+.sb .lg .mk2{width:37px;height:37px;border-radius:11px;background:linear-gradient(135deg,#ff8a3d,#fb7701);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;flex:none;box-shadow:0 6px 14px -6px rgba(251,119,1,.8)}
 .sb .lg b{display:block;font-size:14px;font-weight:800;color:var(--ink);line-height:1.3}
 .sb .lg em{display:block;font-style:normal;font-size:9px;letter-spacing:.16em;color:var(--muted);margin-top:3px}
 .nv1{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:400;color:var(--ink);
@@ -969,10 +969,10 @@ html{scroll-padding-top:72px}
   box-shadow:0 4px 10px -4px rgba(251,119,1,.7)}
 .nv1:hover{background:#fff6ee;color:var(--accent)}
 .nv1.on{color:var(--accent);background:#fff6ee}
-.nv2wrap{margin:3px 0 13px 11px;padding-left:12px;border-left:2px solid #ffe2cb}
+.nv2wrap{margin:6px 0 10px 46px;padding:6px 0 4px 12px;border-left:2px solid #ffe2cb}
 .nv2wrap:empty{display:none;margin:0}
-.nv2{display:block;font-size:12px;color:#79828f;padding:8px 9px;border-radius:7px;margin-bottom:4px;
-  position:relative;cursor:pointer;line-height:1.42;transition:.15s}
+.nv2{display:block;font-size:12.5px;color:#79828f;padding:8px 9px 8px 11px;border-radius:7px;margin:0 0 4px;
+  position:relative;cursor:pointer;line-height:1.4;letter-spacing:.01em;transition:.15s}
 .nv2:hover{background:#fff5eb;color:var(--accent)}
 .nv2.on{background:#fff2e6;color:var(--accent);font-weight:400}
 .nv2.on::before{content:"";position:absolute;left:-14px;top:7px;bottom:7px;width:3px;border-radius:3px;background:var(--accent)}
@@ -1376,7 +1376,9 @@ body{min-width:0!important;overflow-x:hidden!important}
 #gtabs .gt.on{background:linear-gradient(135deg,#ff8a3d,#fb7701)!important;border-color:#fb7701!important;color:#fff!important;
   box-shadow:0 6px 14px -8px rgba(251,119,1,.95)!important}
 .gthint{font-size:10.5px;line-height:1.5;color:#8e97a6;letter-spacing:.01em;margin:-7px 2px 12px;display:flex;align-items:center;gap:5px}
-.gthint i{font-style:normal;color:#fb7701;font-weight:800}
+.gthint i{font-style:normal;color:#fb7701;font-weight:800;display:inline-flex;align-items:center;justify-content:center;
+  width:25px;height:18px;flex:none;margin-top:-1px}
+.gthint i svg{width:100%;height:100%;display:block}
 /* --- 生成主图：切站点/人模不抖动 --- */
 #t3 .fcap{height:3.4em!important;min-height:3.4em!important;max-height:3.4em!important;overflow:hidden!important;margin-top:8px}
 #t3 .pbox{scrollbar-gutter:stable}
@@ -1570,6 +1572,7 @@ body{min-width:0!important;overflow-x:hidden!important}
 #t3 .imgwrap[data-fr="half"] .frmsk.bot::after{display:block;content:"取景：头顶→腰部";bottom:calc(100% + 8px)}
 #t3 .imgwrap[data-fr="3q"] .frmsk.bot::after{display:block;content:"取景：头顶→小腿";bottom:calc(100% + 8px)}
 #t3 .imgwrap[data-fr="lower"] .frmsk.top::after{display:block;content:"取景：腰线→鞋底";top:calc(100% + 8px)}
+</style>
 <style id="v16-head">
 /* ===== v16 左上角：T 标 + 标题同行（照男装），标题下方并排两个性别 tab ===== */
 .sb .lg{flex-wrap:wrap!important;align-items:center!important;gap:7px 10px!important;padding:0 5px 11px!important}
@@ -1590,6 +1593,103 @@ body{min-width:0!important;overflow-x:hidden!important}
 .gthint i{font-size:15px!important;line-height:1!important;color:#fb7701!important;font-weight:800!important;
   letter-spacing:-.04em!important;vertical-align:-1px!important}
 .gthint span{white-space:nowrap!important}
+</style><style id="rwd-aligned">
+/* ===== 与男装一致：不做整页 zoom 缩放，改为原生响应式重排 ===== */
+#share,#aim,.ihero,.disclaimer{zoom:1!important}
+:root{--sbw:clamp(208px,17.6vw,254px)}
+.sb{width:var(--sbw)!important}
+.main{margin-left:var(--sbw)!important}
+
+/* 两栏区：固定像素列改成可收缩的弹性列，窄屏自然让位而不是整体缩小 */
+#aim .p1hero{grid-template-columns:minmax(0,clamp(238px,38vw,520px)) minmax(0,1fr)!important}
+#aim #t2 .hero,#aim #t2 .p1hero{grid-template-columns:minmax(0,1fr) clamp(240px,26vw,330px)!important}
+#aim .hero.wide{grid-template-columns:minmax(0,1fr) clamp(240px,30vw,396px)!important}
+#aim .p1fig{grid-template-columns:minmax(0,1fr) clamp(120px,12vw,158px)!important;max-width:clamp(320px,42vw,520px)!important}
+#t3 .posebox{grid-template-columns:clamp(150px,14vw,196px) minmax(0,1fr)!important}
+#t3 .hero{padding:34px clamp(18px,4vw,54px) 40px!important}
+#share{padding-left:clamp(14px,4vw,54px)!important;padding-right:clamp(14px,4vw,54px)!important}
+
+/* 断点：列数阶梯式减少，字号不变 */
+@media(max-width:1280px){
+  #aim .p1hero,#aim #t2 .p1hero,#aim #t2 .hero,#aim .hero.wide{grid-template-columns:1fr!important}
+  #kidShareF .kgrid,#kidShareM .kgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  #t3 .posegrid2{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:1080px){
+  :root{--sbw:214px}
+  #kidShareF .kgrid,#kidShareM .kgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #t3 .hero{grid-template-columns:1fr!important}
+  #t3 .posebox{grid-template-columns:1fr!important}
+  #aim .p1fig{max-width:none!important}
+}
+@media(max-width:900px){
+  #kidShareF .kgrid,#kidShareM .kgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #t3 .posegrid2{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:720px){
+  :root{--sbw:190px}
+  #kidShareF .kgrid,#kidShareM .kgrid{grid-template-columns:1fr!important}
+  #t3 .posegrid2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
+/* 取消 1024px 固定版心：改为流式版心（与男装一致） */
+html{overflow-x:hidden!important}
+body{min-width:0!important;max-width:none!important;overflow-x:hidden!important}
+#aim .wrap,#aim .bar .in,.ihin,#share .shhd,#share .shbody{
+  padding-left:clamp(16px,3.2vw,42px)!important;
+  padding-right:clamp(16px,3.2vw,42px)!important;
+  max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important;
+  box-sizing:border-box!important}
+@media(max-width:720px){
+  #aim .wrap,#aim .bar .in,.ihin,#share .shhd,#share .shbody{padding-left:14px!important;padding-right:14px!important}
+}
+
+</style><style id="navtop-drawer">
+/* ===== 顶栏：左侧标题，右侧「目录」；侧栏改为抽屉（与男装一致） ===== */
+.mnav{display:flex!important;align-items:center;justify-content:space-between;gap:12px;
+  position:fixed!important;left:0;right:0;top:0;z-index:60;height:56px;box-sizing:border-box;
+  padding:0 clamp(14px,3vw,28px);background:#fff;border-bottom:1px solid var(--line)}
+.mnav b{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:.01em;line-height:1}
+.mnav .mbtn2{display:inline-flex;align-items:center;gap:6px;border:0;background:none;cursor:pointer;
+  color:#fb7701;font-size:13.5px;font-weight:700;letter-spacing:.01em;padding:8px 2px;line-height:1}
+.mnav .mbtn2:hover{color:#d9600a}
+
+.sb{display:flex!important;position:fixed!important;left:0!important;top:0!important;bottom:0!important;
+  height:100vh!important;width:min(332px,88vw)!important;max-width:88vw;
+  transform:translateX(-105%);transition:none;
+  z-index:400!important;overflow-y:auto!important;overflow-x:hidden!important;
+  box-shadow:0 0 70px rgba(23,32,51,.3);border-right:0;padding-bottom:26px!important}
+.sb.anim{transition:transform .3s cubic-bezier(.4,0,.2,1)!important}
+.sb.open{transform:translateX(0)!important}
+#mask2{z-index:380!important;background:rgba(23,32,51,.42)}
+#mask2.on{display:block!important}
+.main{margin-left:0!important;width:100%!important;padding-top:56px!important}
+@media(min-width:1081px){
+  .main{margin-left:0!important}
+}
+/* 子页内吸顶小工具条让位给顶部栏 */
+#aim .bar{top:56px!important;z-index:55!important}
+@media(max-width:720px){
+  .mnav{height:52px}
+  .mnav b{font-size:14.5px}
+  .main{padding-top:52px!important}
+  #aim .bar{top:52px!important}
+}
+
+/* ≥1101px：导览栏常驻显示（大视窗正常展示），点「目录」可收起；窄屏仍为抽屉 */
+@media(min-width:1101px){
+  .sb{transform:none!important;top:56px!important;height:calc(100vh - 56px)!important;
+    width:254px!important;max-width:254px!important;box-shadow:none!important;
+    border-right:1px solid var(--line)!important;z-index:55!important;padding-top:16px!important}
+  .main{margin-left:254px!important}
+  body.sbclosed #sb{transform:translateX(-106%)!important}
+  body.sbclosed .main{margin-left:0!important}
+  #mask2{display:none!important}
+}
+</style><style id="mk2-size">
+/* T 标放大一点点（覆盖此前的 32px 固定值） */
+.sb .lg .mk2{width:37px!important;height:37px!important;flex:0 0 37px!important;
+  border-radius:11px!important;font-size:17px!important;line-height:1!important;align-self:center!important}
 </style></head>
 <body>
 <div class="shell">
@@ -1601,7 +1701,7 @@ body{min-width:0!important;overflow-x:hidden!important}
       <button class="gt on" type="button" data-g="f" role="tab" aria-selected="true"><span>女 童</span></button>
       <button class="gt" type="button" data-g="m" role="tab" aria-selected="false"><span>男 童</span></button>
     </div>
-    <div class="gthint"><i>←→</i><span>可点击切换查看</span></div>
+    <div class="gthint"><i aria-hidden="true"><svg viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22.2 5H3.2"/><path d="M6.6 1.6 3.2 5l3.4 3.4"/><path d="M3.8 13h19"/><path d="M19.4 9.6 22.8 13l-3.4 3.4"/></svg></i><span>可点击切换查看</span></div>
   </div>
   <nav id="nv">
     <a class="nv1" data-go="share"><span class="nico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="14" rx="3"/><circle cx="9" cy="11.5" r="1.7"/><path d="M20.5 16.6 15.8 11.9 7 20.6"/><path d="M6.5 3.5h11"/></svg></span>主图视觉分享<span class="nvnew">NEW</span></a>
@@ -1617,7 +1717,7 @@ body{min-width:0!important;overflow-x:hidden!important}
     </div>
   </div>
 </aside>
-<div class="mnav"><b id="mTitle">女童视觉优化</b><button class="mbtn2" type="button" id="mToggle">☰ 目录</button></div>
+<div class="mnav"><b id="mTitle">印花童装视觉分享</b><button class="mbtn2" type="button" id="mToggle">☰ 目录</button></div>
 <main class="main" id="main">
 
   <div class="ihero">
@@ -2505,8 +2605,28 @@ function bindNav(){
     else goTo(a.getAttribute('data-go'));
     closeSb();
   });
+  function sbAnim(){
+    var sb=document.getElementById('sb'); if(!sb) return;
+    sb.classList.add('anim');
+    setTimeout(function(){ sb.classList.remove('anim'); }, 340);
+  }
+  window.addEventListener('resize', function(){
+    if(window.innerWidth>1100){
+      var sb=document.getElementById('sb'), mk2=document.getElementById('mask2');
+      if(sb) sb.classList.remove('open');
+      if(mk2) mk2.classList.remove('on');
+    }
+  });
   var mt=document.getElementById('mToggle');
   if(mt) mt.addEventListener('click',function(){
+    sbAnim();
+    if(window.innerWidth>1100){
+      document.body.classList.toggle('sbclosed');
+      var sb0=document.getElementById('sb'), mk0=document.getElementById('mask2');
+      if(sb0) sb0.classList.remove('open');
+      if(mk0) mk0.classList.remove('on');
+      return;
+    }
     document.getElementById('sb').classList.toggle('open');
     document.getElementById('mask2').classList.toggle('on');
   });
@@ -2641,7 +2761,7 @@ function syncGenderUI(){
   if($('heroSets')) $('heroSets').textContent=D.scenes.length;
   if($('t2Sub')) $('t2Sub').textContent=D.scenes.length+' SETS · EMPTY BACKDROP';
   if($('pageFoot')) $('pageFoot').textContent=t.foot;
-  if($('mTitle')) $('mTitle').textContent=t.h1;
+  if($('mTitle')) $('mTitle').textContent='印花童装视觉分享';
   document.querySelectorAll('.gt').forEach(function(b){
     var on=(b.getAttribute('data-g')===G);
     b.classList.toggle('on',on);
@@ -2678,15 +2798,10 @@ function bindGender(){
 }
 
 /* 正文按视窗等比缩放 */
-var _fit=0;
+var _fit=1;
 function fitView(){
-  var vw=document.documentElement.clientWidth||window.innerWidth||1440;
-  var s=1;
-  if(vw<1440){ s=vw/1440; if(s<0.52) s=0.52; }
-  s=Math.round(s*1000)/1000;
-  if(Math.abs(s-_fit)<0.005) return;
-  _fit=s;
-  document.documentElement.style.setProperty('--fit',String(s));
+  /* 不再按视窗等比缩小正文：改为原生响应式（与男装一致） */
+  if(_fit!==1){ _fit=1; document.documentElement.style.setProperty('--fit','1'); }
 }
 window.poseFb=function(el){
   var fb=el.getAttribute('data-fb');
@@ -3034,6 +3149,16 @@ bindAll();bindGender();renderAll();bindNav();
   }
   window.showContactModal=openContact;
   window.hideContactModal=closeContact;
+})();
+</script>
+<script>
+(function(){
+  var sb=document.getElementById('sb'), mk=document.getElementById('mask2');
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape' && sb && sb.classList.contains('open')){
+      sb.classList.remove('open'); if(mk) mk.classList.remove('on');
+    }
+  });
 })();
 </script>
 </body>
