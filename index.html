@@ -1728,6 +1728,16 @@ body{min-width:0!important;max-width:none!important;overflow-x:hidden!important}
 /* T 标放大一点点（覆盖此前的 32px 固定值） */
 .sb .lg .mk2{width:37px!important;height:37px!important;flex:0 0 37px!important;
   border-radius:11px!important;font-size:17px!important;line-height:1!important;align-self:center!important}
+
+/* ===== 对齐男装正文留白：取消双层左右内边距，只保留一层 clamp(14px,2vw,40px)；卡片随之铺满、5 列等分 ===== */
+#share{padding-left:0!important;padding-right:0!important}
+#share .shhd,#share .shbody{padding-left:clamp(14px,2vw,40px)!important;padding-right:clamp(14px,2vw,40px)!important;
+  max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+#kidShareF .kcatblk,#kidShareM .kcatblk{padding-left:0!important;padding-right:0!important}
+#kidShareF .kgrid,#kidShareM .kgrid{gap:clamp(10px,1vw,16px)!important;margin-left:0!important;margin-right:0!important}
+@media(max-width:720px){
+  #share .shhd,#share .shbody{padding-left:14px!important;padding-right:14px!important}
+}
 </style></head>
 <body>
 <div class="shell">
