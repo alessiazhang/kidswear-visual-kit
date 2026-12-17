@@ -1715,6 +1715,15 @@ body{min-width:0!important;max-width:none!important;overflow-x:hidden!important}
   body.sbclosed .main{margin-left:0!important}
   #mask2{display:none!important}
 }
+/* ===== 大视窗（≥1101px）：隐藏顶部标题/目录横栏，目录常驻左侧即可；小视窗保留顶栏目录抽屉 ===== */
+@media(min-width:1101px){
+  .mnav{display:none!important}
+  .main{padding-top:0!important}
+  .sb{top:0!important;height:100vh!important}
+  #aim .bar{top:0!important}
+  #kidShareF .ktabs,#kidShareM .ktabs{top:0!important;scroll-margin-top:0!important}
+  #kidShareF .kcatblk,#kidShareM .kcatblk{scroll-margin-top:4px}
+}
 </style><style id="mk2-size">
 /* T 标放大一点点（覆盖此前的 32px 固定值） */
 .sb .lg .mk2{width:37px!important;height:37px!important;flex:0 0 37px!important;
@@ -2992,7 +3001,7 @@ bindAll();bindGender();renderAll();bindNav();
   /* 标签栏吸顶时加阴影 */
   function markStuck(){
     var bars=document.querySelectorAll('#kidShareF .ktabs,#kidShareM .ktabs');
-    var top=(window.innerWidth<=720)?52:56;
+    var top=(window.innerWidth>=1101)?0:((window.innerWidth<=720)?52:56);
     Array.prototype.forEach.call(bars,function(bar){
       var r=bar.getBoundingClientRect();
       bar.classList.toggle('stuck', r.top<=top+1 && r.bottom>top+10);
@@ -3054,7 +3063,9 @@ bindAll();bindGender();renderAll();bindNav();
     var de=document.documentElement, old=de.style.scrollBehavior;
     de.style.scrollBehavior='auto';
     var jump=function(){
-      var top=t.getBoundingClientRect().top+(window.pageYOffset||de.scrollTop||0)-60;
+      var mn=document.querySelector('.mnav'), off=0;
+      if(mn&&getComputedStyle(mn).display!=='none') off=mn.offsetHeight||56;
+      var top=t.getBoundingClientRect().top+(window.pageYOffset||de.scrollTop||0)-(off?off+4:0);
       if(top<0) top=0;
       window.scrollTo(0,top); de.scrollTop=top; document.body.scrollTop=top;
     };
